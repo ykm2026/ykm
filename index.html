@@ -4221,7 +4221,8 @@ document.addEventListener("DOMContentLoaded",init);
   };
   var curTheme='dark';
   try{var _t=localStorage.getItem('wb-theme');if(_t&&THEMES[_t])curTheme=_t;}catch(e){}
-  try{history.replaceState(null,'','#'+curTheme)}catch(e){}
+  /* 清理旧版本写入网址的主题标记（#dark/#light 等），保持网址干净；不影响 #d= / #data= 数据导入 */
+  try{var _h=(location.hash||'').replace(/^#/,'');if(_h==='dark'||_h==='cyan'||_h==='violet'||_h==='amber'||_h==='light'){history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
   document.documentElement.setAttribute('data-theme',curTheme);
   function paintSw(){
     document.querySelectorAll('.tswitch .sw').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===curTheme)});
