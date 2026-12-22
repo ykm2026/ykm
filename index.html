@@ -2165,7 +2165,7 @@ function renderLog(){
   h+='</div>';
   if(abnormals.length>0){
     abnormals.forEach(function(s,idx){
-      h+='<div class="timeline-item"><div class="timeline-dot" style="background:#DC2626"></div><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:4px"><div>'+groupBadge(s.group)+typeBadge(s.orderType)+'<span class="badge badge-auto">自动抓取</span></div></div><div style="font-weight:600;margin-top:4px"><span style="display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;background:#DC2626;color:#fff;border-radius:4px;font-size:11px;font-weight:700;margin-right:6px">'+(idx+1)+'</span>'+esc(s.product)+'</div><div style="font-size:13px;color:#991B1B;font-weight:600;margin-top:4px">异常原因: '+esc(s.abnormalReason||"未说明")+'</div></div>';
+      h+='<div class="timeline-item"><div class="timeline-dot" style="background:#DC2626"></div><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:4px"><div>'+groupBadge(s.group)+typeBadge(s.orderType)+'<span class="badge badge-auto">自动抓取</span></div></div><div style="font-weight:600;margin-top:4px"><span style="display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;background:#DC2626;color:#fff;border-radius:4px;font-size:11px;font-weight:700;margin-right:6px">'+(idx+1)+'</span>'+esc(s.product)+'</div><div style="font-size:13px;color:var(--danger);font-weight:600;margin-top:4px">异常原因: '+esc(s.abnormalReason||"未说明")+'</div></div>';
     });
   }else{
     /* ★ 详细诊断面板：帮助定位为什么异常为空 */
