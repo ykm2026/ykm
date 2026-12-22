@@ -199,10 +199,10 @@ select{cursor:pointer;-webkit-appearance:none;appearance:none;background-image:u
 .pi-value{font-weight:700;color:var(--text);min-width:80px;text-align:right}
 .pi-input{width:80px;text-align:right;border:1px solid var(--border);border-radius:6px;padding:4px 8px;font-size:14px;font-family:inherit;font-weight:700;color:var(--text);outline:none;transition:border-color .15s}
 .pi-input:focus{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-l)}
-.pi-auto{color:var(--primary);background:var(--primary-l);padding:2px 8px;border-radius:4px;font-size:12px}
+.pi-auto{color:var(--primary-d);background:var(--primary-l);padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700}
 .pi-highlight{color:var(--danger-l);font-weight:700}
 .pi-done{color:var(--success-l);font-weight:700}
-.pi-summary{background:linear-gradient(135deg,var(--primary-l),var(--success-l));border-top-width:4px}
+.pi-summary{background:var(--card);border-top-width:3px}
 
 /* Progress */
 .progress-wrap{margin:4px 0}
@@ -232,7 +232,7 @@ select{cursor:pointer;-webkit-appearance:none;appearance:none;background-image:u
 .order-card.completed{opacity:.75}
 .order-seq{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--text2);line-height:1}
 .order-seq.urgent-seq{background:#DC2626;color:#fff;border-color:var(--danger-l)}
-.order-no{display:inline-flex;align-items:center;gap:3px;background:var(--primary-l);border:1px dashed var(--primary);border-radius:5px;padding:2px 8px;font-size:12px;font-family:"SF Mono","Consolas","Monaco",monospace;color:var(--primary-l);cursor:pointer;user-select:all;transition:all .15s;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.order-no{display:inline-flex;align-items:center;gap:3px;background:var(--primary-l);border:1px dashed var(--primary);border-radius:5px;padding:2px 8px;font-size:12px;font-family:"SF Mono","Consolas","Monaco",monospace;color:var(--primary-d);font-weight:600;cursor:pointer;user-select:all;transition:all .15s;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .order-no:hover{background:var(--info-bg);border-color:#3B82F6;border-style:solid}
 .order-no.copied{background:var(--success-bg)!important;border-color:#6EE7B7!important;color:var(--success-l)!important;animation:pulse .5s}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
@@ -271,8 +271,8 @@ select{cursor:pointer;-webkit-appearance:none;appearance:none;background-image:u
 .ord-row .note-tag.film{background:var(--info-bg);color:var(--info-l)}
 .ord-row .note-tag.short{background:var(--warning-bg);color:var(--warning-l)}
 .ord-row .note-tag.abn{background:var(--danger-bg);color:var(--danger-l)}
-.ord-row .note-tag.group{background:var(--primary-l);color:var(--primary-l)}
-.ord-row .ord-no{font-family:"SF Mono","Consolas","Monaco",monospace;font-size:12px;color:var(--primary-l);background:var(--primary-l);border:1px dashed var(--primary);border-radius:4px;padding:1px 6px;cursor:pointer;user-select:all;display:inline-block;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ord-row .note-tag.group{background:var(--primary-l);color:var(--primary-d);font-weight:600}
+.ord-row .ord-no{font-family:"SF Mono","Consolas","Monaco",monospace;font-size:12px;color:var(--primary-d);font-weight:600;background:var(--primary-l);border:1px dashed var(--primary);border-radius:4px;padding:1px 6px;cursor:pointer;user-select:all;display:inline-block;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ord-row .ord-no:hover{background:var(--info-bg);border-style:solid}
 
 @media(max-width:768px){
@@ -424,14 +424,8 @@ th,td{padding:6px 8px}
 .pi-highlight{font-size:15px}
 .pi-done{font-size:15px}
 
-/* 汇总统计卡片在手机上用渐变背景突出 */
-.pi-summary{background:linear-gradient(135deg,var(--primary-d),var(--primary))!important;color:#fff!important;border-top:none!important}
-.pi-summary .pi-label{color:rgba(255,255,255,.8)!important}
-.pi-summary .pi-value{color:#fff!important}
-.pi-summary .pi-group-name{color:#fff!important}
-.pi-summary .pi-highlight{color:#FEE2E2!important}
-.pi-summary .pi-done{color:#D1FAE5!important}
-.pi-summary .pi-auto{color:#fff;background:rgba(255,255,255,.2)!important}
+/* 汇总统计卡片：纯色底，文字回落主题高对比变量（兼顾 4 套配色） */
+.pi-summary{background:var(--card)!important;border-top:3px solid var(--primary)!important}
 }
 
 /* ====== Fixed Bottom Marquee ====== */
@@ -1565,16 +1559,16 @@ function renderPlanInputForm(){
   var sLabel=todayRec?todayRec.date:fmtDate(today0);
   var smLabel=tomRec?tomRec.date:fmtDate(new Date(today0.getFullYear(),today0.getMonth(),today0.getDate()+1));
   var saLabel=afterRec?afterRec.date:fmtDate(new Date(today0.getFullYear(),today0.getMonth(),today0.getDate()+2));
-  h+="<div class=\"plan-input-card pi-summary\" style=\"border-top-color:#6366F1\">";
-  h+="<div class=\"pi-group-name\" style=\"color:#6366F1\">汇总统计</div>";
-  h+="<div class=\"pi-row\"><span class=\"pi-label\">"+sLabel+"：</span><span class=\"pi-value\" style=\"color:#6366F1;font-weight:800\">"+sumToday.toLocaleString()+"</span><span style=\"color:#94A3B8;font-size:12px\">PCS</span></div>";
-  h+="<div class=\"pi-row\"><span class=\"pi-label\">"+smLabel+"：</span><span class=\"pi-value\" style=\"color:#6366F1;font-weight:800\">"+sumTom.toLocaleString()+"</span><span style=\"color:#94A3B8;font-size:12px\">PCS</span></div>";
-  h+="<div class=\"pi-row\"><span class=\"pi-label\">"+saLabel+"：</span><span class=\"pi-value\" style=\"color:#6366F1;font-weight:800\">"+sumAfter.toLocaleString()+"</span><span style=\"color:#94A3B8;font-size:12px\">PCS</span></div>";
-  h+="<div class=\"pi-row\"><span class=\"pi-label\">合计计划：</span><span class=\"pi-value pi-auto\" style=\"font-weight:800\">"+sumPlan.toLocaleString()+"</span><span style=\"color:#94A3B8;font-size:12px\">PCS</span></div>";
-  h+="<div class=\"pi-row\"><span class=\"pi-label\">当前未完成：</span><span class=\"pi-value pi-highlight\" style=\"font-weight:800\">"+sumPending.toLocaleString()+"</span><span style=\"color:#94A3B8;font-size:12px\">PCS</span></div>";
-  h+="<div class=\"pi-row\"><span class=\"pi-label\">今天实时完成：</span><span class=\"pi-value pi-done\" style=\"font-weight:800\">"+sumDone.toLocaleString()+"</span><span style=\"color:#94A3B8;font-size:12px\">PCS</span></div>";
+  h+="<div class=\"plan-input-card pi-summary\" style=\"border-top-color:var(--primary)\">";
+  h+="<div class=\"pi-group-name\" style=\"color:var(--primary-d)\">汇总统计</div>";
+  h+="<div class=\"pi-row\"><span class=\"pi-label\">"+sLabel+"：</span><span class=\"pi-value\" style=\"color:var(--primary-d);font-weight:800\">"+sumToday.toLocaleString()+"</span><span style=\"color:var(--text2);font-size:12px\">PCS</span></div>";
+  h+="<div class=\"pi-row\"><span class=\"pi-label\">"+smLabel+"：</span><span class=\"pi-value\" style=\"color:var(--primary-d);font-weight:800\">"+sumTom.toLocaleString()+"</span><span style=\"color:var(--text2);font-size:12px\">PCS</span></div>";
+  h+="<div class=\"pi-row\"><span class=\"pi-label\">"+saLabel+"：</span><span class=\"pi-value\" style=\"color:var(--primary-d);font-weight:800\">"+sumAfter.toLocaleString()+"</span><span style=\"color:var(--text2);font-size:12px\">PCS</span></div>";
+  h+="<div class=\"pi-row\"><span class=\"pi-label\">合计计划：</span><span class=\"pi-value pi-auto\" style=\"font-weight:800\">"+sumPlan.toLocaleString()+"</span><span style=\"color:var(--text2);font-size:12px\">PCS</span></div>";
+  h+="<div class=\"pi-row\"><span class=\"pi-label\">当前未完成：</span><span class=\"pi-value pi-highlight\" style=\"font-weight:800\">"+sumPending.toLocaleString()+"</span><span style=\"color:var(--text2);font-size:12px\">PCS</span></div>";
+  h+="<div class=\"pi-row\"><span class=\"pi-label\">今天实时完成：</span><span class=\"pi-value pi-done\" style=\"font-weight:800\">"+sumDone.toLocaleString()+"</span><span style=\"color:var(--text2);font-size:12px\">PCS</span></div>";
   /* ★ 汇总统计迷你环形进度饼图 ★ */
-  h+=renderMiniDonut(sumToday,sumDone,"#6366F1");
+  h+=renderMiniDonut(sumToday,sumDone,"var(--primary-d)");
   h+="</div>";
   h+="</div>";
   return h;
@@ -1586,14 +1580,14 @@ function renderMiniDonut(plan,done,color){
   var barW=Math.min(100,Math.max(1,pct));
   var h='<div style="padding:8px 4px 4px">';
   /* 进度条 */
-  h+='<div style="background:#F1F5F9;border-radius:6px;height:18px;overflow:hidden;position:relative">';
+  h+='<div style="background:var(--card-2);border-radius:6px;height:18px;overflow:hidden;position:relative">';
   if(pct>0){
-    h+='<div style="width:'+barW+'%;background:linear-gradient(90deg,'+color+'99,'+color+');height:100%;border-radius:6px;transition:width .3s"></div>';
+    h+='<div style="width:'+barW+'%;background:'+color+';height:100%;border-radius:6px;transition:width .3s"></div>';
   }
   h+='</div>';
   /* 数据行：计划 | 完成(百分比) */
   h+='<div style="display:flex;justify-content:space-between;margin-top:4px;font-size:11px;line-height:1.4">';
-  h+='<span style="color:#94A3B8">计划 <b style="color:#334155">'+plan.toLocaleString()+'</b></span>';
+  h+='<span style="color:var(--text2)">计划 <b style="color:var(--text)">'+plan.toLocaleString()+'</b></span>';
   h+='<span style="color:'+color+'">完成 <b>'+done.toLocaleString()+'</b> ('+pct.toFixed(0)+'%)</span>';
   h+='</div>';
   h+='</div>';
