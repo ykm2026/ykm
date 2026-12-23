@@ -15,7 +15,7 @@
 --text:#1E293B;--text2:#64748B;--bg:#F1F5F9;--card:#FFFFFF;--border:#E2E8F0;
 --radius:12px;--shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);--shadow-md:0 4px 6px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.04);
 }
-/* ===== 4 套深色主题变量 ===== */
+/* ===== 5 套主题变量（4 深 + 1 明亮） ===== */
 html[data-theme="dark"]{
 --primary:#6366F1;--primary-d:#818CF8;--primary-l:rgba(99,102,241,.18);
 --success:#34D399;--success-l:#6EE7B7;--success-bg:rgba(52,211,153,.14);
@@ -46,16 +46,16 @@ html[data-theme="violet"]{
 --input-bg:#140E26;--border:#453365;--border-hi:rgba(221,214,254,.28);--glow:rgba(167,139,250,.18);--radius:12px;
 --shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 8px rgba(0,0,0,.45),0 16px 36px -12px rgba(0,0,0,.9);
 --shadow-md:inset 0 1px 0 rgba(255,255,255,.1),0 6px 18px rgba(0,0,0,.6),0 24px 48px -16px rgba(0,0,0,.95)}
-html[data-theme="amber"]{
---primary:#F59E0B;--primary-d:#FBBF24;--primary-l:rgba(245,158,11,.18);
---success:#34D399;--success-l:#6EE7B7;--success-bg:rgba(52,211,153,.14);
---warning:#FBBF24;--warning-l:#FCD34D;--warning-bg:rgba(251,191,36,.14);
---danger:#F87171;--danger-l:#FCA5A5;--danger-bg:rgba(248,113,113,.14);
---info:#60A5FA;--info-l:#93C5FD;--info-bg:rgba(96,165,250,.14);
---navy:#1D160C;--text:#F5EBDC;--text2:#B7A88F;--bg:#20180D;--card:#2D2312;--card-hi:#49381C;--card-2:#3A2D17;
---input-bg:#191208;--border:#4E3D1C;--border-hi:rgba(253,224,71,.28);--glow:rgba(245,158,11,.16);--radius:12px;
---shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 8px rgba(0,0,0,.45),0 16px 36px -12px rgba(0,0,0,.9);
---shadow-md:inset 0 1px 0 rgba(255,255,255,.1),0 6px 18px rgba(0,0,0,.6),0 24px 48px -16px rgba(0,0,0,.95)}
+html[data-theme="black"]{
+--primary:#3F3F46;--primary-d:#E4E4E7;--primary-l:rgba(228,228,231,.12);
+--success:#34D399;--success-l:#6EE7B7;--success-bg:rgba(52,211,153,.12);
+--warning:#FBBF24;--warning-l:#FCD34D;--warning-bg:rgba(251,191,36,.12);
+--danger:#F87171;--danger-l:#FCA5A5;--danger-bg:rgba(248,113,113,.12);
+--info:#93C5FD;--info-l:#BFDBFE;--info-bg:rgba(147,197,253,.12);
+--navy:#000000;--text:#F5F5F5;--text2:#A3A3A3;--bg:#050505;--card:#141414;--card-hi:#1F1F1F;--card-2:#1A1A1A;
+--input-bg:#0A0A0A;--border:#2E2E2E;--border-hi:rgba(255,255,255,.16);--glow:rgba(255,255,255,.05);--radius:12px;
+--shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 8px rgba(0,0,0,.7),0 16px 36px -12px rgba(0,0,0,1);
+--shadow-md:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.85),0 24px 48px -16px rgba(0,0,0,1)}
 html[data-theme="light"]{
 --primary:#4F46E5;--primary-d:#4338CA;--primary-l:#EEF2FF;
 --success:#059669;--success-l:#047857;--success-bg:#D1FAE5;
@@ -485,6 +485,28 @@ html[data-theme="light"] .order-seq,
 html[data-theme="light"] .order-sort-btns button{background:var(--card-2)}
 html[data-theme="light"] .toast{background:#1E293B;color:#fff}
 
+/* 曜石黑主题细节修正：避免主色背景配白字导致白底白字 */
+html[data-theme="black"] .sw{border-color:rgba(255,255,255,.45)}
+html[data-theme="black"] .sidebar{box-shadow:inset -1px 0 0 rgba(255,255,255,.08)}
+html[data-theme="black"] .header,
+html[data-theme="black"] .bottom-tabs,
+html[data-theme="black"] .marquee-bar{box-shadow:0 8px 24px -12px rgba(0,0,0,1)}
+html[data-theme="black"] .today-banner,
+html[data-theme="black"] .summary-total{
+  background:linear-gradient(135deg,#303034,#18181B);color:#F5F5F5;
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px -8px rgba(0,0,0,1)}
+html[data-theme="black"] .summary-total .stat-row{color:rgba(245,245,245,.72)}
+html[data-theme="black"] .summary-total .group-name,
+html[data-theme="black"] .summary-total .stat-num{color:#FAFAFA}
+html[data-theme="black"] .nav-item.active{background:#3F3F46;color:#FFFFFF}
+html[data-theme="black"] .nav-item:hover{background:rgba(255,255,255,.09);color:#FAFAFA}
+html[data-theme="black"] .btn-primary{background:#E4E4E7;color:#09090B}
+html[data-theme="black"] .badge-auto{background:rgba(228,228,231,.14);color:#F4F4F5}
+html[data-theme="black"] .sync-badge.local{background:rgba(251,191,36,.14);color:#FCD34D}
+html[data-theme="black"] .overdue-item:hover{background:rgba(248,113,113,.18)}
+html[data-theme="black"] .order-sort-btns button:hover{color:#E4E4E7}
+
 </style>
 </head>
 <body>
@@ -496,7 +518,7 @@ html[data-theme="light"] .toast{background:#1E293B;color:#fff}
       <span class="sync-badge empty" id="sync-badge" title="数据同步状态">未同步</span>
     </div>
     <div class="header-right">
-      <div class="tswitch"><button class="sw" data-t="dark" style="--sw:#6366F1" title="靛蓝主题" aria-label="靛蓝主题"></button><button class="sw" data-t="cyan" style="--sw:#06B6D4" title="科技青主题" aria-label="科技青主题"></button><button class="sw" data-t="violet" style="--sw:#A78BFA" title="曜石紫主题" aria-label="曜石紫主题"></button><button class="sw" data-t="amber" style="--sw:#F59E0B" title="琥珀金主题" aria-label="琥珀金主题"></button><button class="sw" data-t="light" style="--sw:#F8FAFC" title="明亮主题" aria-label="明亮主题"></button></div>
+      <div class="tswitch"><button class="sw" data-t="dark" style="--sw:#6366F1" title="靛蓝主题" aria-label="靛蓝主题"></button><button class="sw" data-t="cyan" style="--sw:#06B6D4" title="科技青主题" aria-label="科技青主题"></button><button class="sw" data-t="violet" style="--sw:#A78BFA" title="曜石紫主题" aria-label="曜石紫主题"></button><button class="sw" data-t="black" style="--sw:#0A0A0A" title="曜石黑主题" aria-label="曜石黑主题"></button><button class="sw" data-t="light" style="--sw:#F8FAFC" title="明亮主题" aria-label="明亮主题"></button></div>
       <button class="btn btn-sm btn-secondary" onclick="shareLink()" title="生成在线分享链接：任何电脑/手机浏览器打开即可查看实时数据">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         <span>分享</span>
@@ -4216,13 +4238,13 @@ document.addEventListener("DOMContentLoaded",init);
     dark:{name:'靛蓝',c1:['#818CF8','#34D399','#FBBF24','#F87171','#60A5FA','#A78BFA'],axline:'#334155',axlabel:'#94A3B8',split:'#1E293B',label:'#E2E8F0',pieborder:'#1E293B',legend:'#94A3B8'},
     cyan:{name:'科技青',c1:['#22D3EE','#34D399','#FBBF24','#F87171','#60A5FA','#A78BFA'],axline:'#254A5A',axlabel:'#8FAAB8',split:'#142C3A',label:'#E2F2F7',pieborder:'#142C3A',legend:'#8FAAB8'},
     violet:{name:'曜石紫',c1:['#A78BFA','#34D399','#FBBF24','#F87171','#60A5FA','#F0ABFC'],axline:'#453365',axlabel:'#A99CC4',split:'#271C44',label:'#EDE7F8',pieborder:'#271C44',legend:'#A99CC4'},
-    amber:{name:'琥珀金',c1:['#FBBF24','#34D399','#F97316','#F87171','#60A5FA','#A78BFA'],axline:'#4E3D1C',axlabel:'#B7A88F',split:'#2D2312',label:'#F5EBDC',pieborder:'#2D2312',legend:'#B7A88F'},
+    black:{name:'曜石黑',c1:['#E4E4E7','#34D399','#FBBF24','#F87171','#60A5FA','#A78BFA'],axline:'#2E2E2E',axlabel:'#A3A3A3',split:'#1A1A1A',label:'#F5F5F5',pieborder:'#141414',legend:'#A3A3A3'},
     light:{name:'明亮',c1:['#4F46E5','#0D9488','#D97706','#DC2626','#2563EB','#7C3AED'],axline:'#CBD5E1',axlabel:'#64748B',split:'#E2E8F0',label:'#1E293B',pieborder:'#FFFFFF',legend:'#64748B'}
   };
   var curTheme='dark';
   try{var _t=localStorage.getItem('wb-theme');if(_t&&THEMES[_t])curTheme=_t;}catch(e){}
   /* 清理旧版本写入网址的主题标记（#dark/#light 等），保持网址干净；不影响 #d= / #data= 数据导入 */
-  try{var _h=(location.hash||'').replace(/^#/,'');if(_h==='dark'||_h==='cyan'||_h==='violet'||_h==='amber'||_h==='light'){history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+  try{var _h=(location.hash||'').replace(/^#/,'');if(_h==='dark'||_h==='cyan'||_h==='violet'||_h==='black'||_h==='light'){history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
   document.documentElement.setAttribute('data-theme',curTheme);
   function paintSw(){
     document.querySelectorAll('.tswitch .sw').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===curTheme)});
